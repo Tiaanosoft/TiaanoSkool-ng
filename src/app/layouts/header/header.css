@@ -1,0 +1,11 @@
+.dropdown-menu {
+  display: none;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.nav-item.dropdown {
+  position: relative;
+}

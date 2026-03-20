@@ -1,0 +1,7 @@
+.country-code {
+    max-width: 90px;   /* adjust as needed */
+}
+.fw-bold {
+    color: rgb(66, 66, 66);
+    margin-bottom: 5px;
+}

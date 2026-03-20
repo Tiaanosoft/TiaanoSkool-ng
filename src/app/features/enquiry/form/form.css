@@ -1,0 +1,7 @@
+.control-label {
+    color: rgb(66, 66, 66);
+    margin-bottom: 5px;
+}
+.country-code {
+    max-width: 90px;   /* adjust as needed */
+}

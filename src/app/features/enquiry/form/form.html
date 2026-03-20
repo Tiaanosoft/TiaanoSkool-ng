@@ -1,0 +1,247 @@
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12 mt-3 mb-3">
+            <h3>Academic Enquiry</h3>
+        </div>
+        <hr />
+    </div>
+
+    <!--     # {
+#   "enquiryNumber": 101,
+#   "enquiryDate": "2026-03-07T10:30:00",
+#   "academicYear": 2026,
+#   "enquiryTypeId": 1,
+#   "leadSourceId": 1,
+#   "communicationModeId": 1,
+#   "studentName": "John Doe",
+#   "admissionNumber": null,
+#   "gender": 1,
+#   "dateOfBirth": "2012-05-15T00:00:00",
+#   "classSoughtId": 1,
+#   "contactName": "Jane Doe",
+#   "mobileIsd": "+1",
+#   "mobileNumber": "1234567890",
+#   "emailAddress": "johndoe@example.com",
+#   "address": "123 Main Street",
+#   "remarks": "Interested in admission",
+#   "createdBy": 0,
+#   "ipAddress": "192.168.1.100",
+#   "branchId": 101
+# } -->
+
+    <section class="content">
+        <form (submit)="onSubmit($event)">
+            <!-- <div class="row">
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="enquiry-number" class="control-label">No.</label>
+                        <input type="text" id="enquiry-number" class="form-control" />
+                        <span class="text-danger"></span>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="enquiry-date" class="control-label">Date</label>
+                        <input type="date" id="enquiry-date" class="form-control" />
+                        <span class="text-danger"></span>
+                    </div>
+                </div>
+            </div> -->
+            
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label for="institution" class="control-label">Institution</label>
+                        <select id="institution" class="form-select" #institutionEl >
+                            <option value="101">Tiaano Vidyashrm</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-2 mb-3">
+                    <div class="form-group">
+                        <label for="academic-year" class="control-label">Academic Year</label>
+                        <select id="academic-year" class="form-select" #academicYearEl 
+                            (change)="selectAcademicYear(academicYearEl.value)">
+                            <option value="20262027">2026-2027</option>
+                            <!-- <option *ngFor="let year of academicYears" [value]="year.value">
+                                {{ year.label }}
+                            </option> -->
+                        </select>
+
+                        @if (enquiryForm.academicYear().invalid()) {
+                            @for (error of enquiryForm.academicYear().errors(); track error) {
+                                <span class="text-danger">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+                <div class="col-lg-2 mb-3">
+                    <div class="form-group">
+                        <label for="class-sought" class="control-label">Class Sought</label>
+                        <select id="class-sought" class="form-select" #classSoughtEl 
+                            (change)="selectClassSought(classSoughtEl.value)">
+                            <option value="" selected>-- Select --</option>
+                            <option value="13">Pre-KG</option>
+                            <option value="14">LKG</option>
+                            <option value="15">UKG</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6</option>
+                            <option value="7">7</option>
+                            <option value="8">8</option>
+                            <option value="9">9</option>
+                            <option value="10">10</option>
+                            <option value="11">11</option>
+                            <option value="12">12</option>
+                        </select>
+                        <!-- {{ enquiryForm.classSoughtId().errors() | json }} <br>
+                        {{ enquiryForm().touched() }} | {{ enquiryForm.classSoughtId().invalid() }} <br> -->
+                        @if (enquiryForm().touched() && enquiryForm.classSoughtId().invalid()) {
+                            @for (error of enquiryForm.classSoughtId().errors(); track error) {
+                                <span class="text-danger">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="form-group">
+                        <label for="student-name" class="control-label">Student Name</label>
+                        <input id="student-name" class="form-control" type="text"
+                            [formField]="enquiryForm.studentName" />
+                        @if (enquiryForm.studentName().touched() && enquiryForm.studentName().invalid()) {
+                            @for (error of enquiryForm.studentName().errors(); track error) {
+                                <span class="text-danger">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-3 mb-3">
+                    <div class="form-group">
+                        <label for="gender" class="control-label">Gender</label>
+                        <select id="gender" class="form-select" #genderEl (change)="selectGender(genderEl.value)">
+                            <option value="" selected>-- Select --</option>
+                            <option value="1">Boy</option>
+                            <option value="2">Girl</option>
+                        </select>
+                        @if (enquiryForm().touched() && enquiryForm.gender().invalid()) {
+                            @for (error of enquiryForm.gender().errors(); track error) {
+                                <span class="text-danger">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+                <div class="col-md-3 mb-3">
+                    <div class="form-group">
+                        <label for="date-of-birth" class="control-label">Date of Birth</label>
+                        <input type="date" id="date-of-birth" class="form-control"
+                            [formField]="enquiryForm.dateOfBirth" />
+                        @if (enquiryForm.dateOfBirth().touched() && enquiryForm.dateOfBirth().invalid()) {
+                            @for (error of enquiryForm.dateOfBirth().errors(); track error) {
+                                <span class="text-danger">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="form-group">
+                        <label for="contact-name" class="control-label">Contact Name (Father/Mother)</label>
+                        <input id="contact-name" class="form-control" [formField]="enquiryForm.contactName" />
+                        @if (enquiryForm.contactName().touched() && enquiryForm.contactName().invalid()) {
+                            @for (error of enquiryForm.contactName().errors(); track error) {
+                                <span class="text-danger">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="mobile-number" class="control-label">Mobile</label>
+                    <div class="input-group mb-3">
+                        <select id="mobile-isd" class="form-select country-code" [formField]="enquiryForm.mobileIsd" title="ISD">
+                            <option selected value="+91">+91</option>
+                        </select>
+                        <input type="text" id="mobile-number" class="form-control"
+                            [formField]="enquiryForm.mobileNumber" />
+                    </div>
+                    @if (enquiryForm.mobileIsd().invalid()) {
+                        @for (error of enquiryForm.mobileIsd().errors(); track error) {
+                            <span class="text-danger">{{ error.message }}</span>
+                        }
+                    }
+                    @if (enquiryForm.mobileNumber().touched() && enquiryForm.mobileNumber().invalid()) {
+                        @for (error of enquiryForm.mobileNumber().errors(); track error) {
+                            <span class="text-danger">{{ error.message }}</span>
+                        }
+                    }
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="form-group">
+                        <label for="email-address" class="control-label">Email Address</label>
+                        <input type="email" id="email-address" class="form-control"
+                            [formField]="enquiryForm.emailAddress" />
+                        @if (enquiryForm.emailAddress().touched() && enquiryForm.emailAddress().invalid()) {
+                            @for (error of enquiryForm.emailAddress().errors(); track error) {
+                                <span class="text-danger">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="form-group">
+                        <label for="address" class="control-label">Address</label>
+                        <textarea id="address" class="form-control" rows="4"
+                            [formField]="enquiryForm.address"></textarea>
+                        <!-- {{ enquiryForm.address().errors() | json }} -->
+                        @if (enquiryForm.address().touched() && enquiryForm.address().invalid()) {
+                            @for (error of enquiryForm.address().errors(); track error) {
+                                <span class="text-danger">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                        <label for="remarks" class="control-label">Remarks</label>
+                        <textarea id="remarks" class="form-control" rows="4"
+                            [formField]="enquiryForm.remarks"></textarea>
+                        @if (enquiryForm.remarks().touched() && enquiryForm.remarks().invalid()) {
+                            @for (error of enquiryForm.remarks().errors(); track error) {
+                                <span class="text-danger">{{ error.message }}</span>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="row">
+                <pre>{{ enquiryModel() | json }}</pre>
+            </div> -->
+            <div class="row">
+                <div class="col-lg-6 mb-3">
+                    <div class="form-group">
+                    <button type="submit" class="btn btn-primary" [disabled]="enquiryForm().invalid()">
+                        <i class="bi bi-send"></i> Submit
+                    </button>
+                </div>
+                </div>
+            </div>
+        </form>
+    </section>
+</div>

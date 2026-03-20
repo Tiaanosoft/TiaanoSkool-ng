@@ -1,0 +1,83 @@
+<div class="container">
+    <div class="row">
+        <div class="col-lg-12 mt-3 mb-3">
+            <h3>Find Enquiry</h3>
+        </div>
+    </div>
+
+    <section class="content">
+        <div class="card shadow col-lg-4">
+
+            <form (ngSubmit)="onSubmit()" #searchForm="ngForm">
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label for="academic-year" class="fw-bold">Academic Year</label>
+                            <div>
+                                <select id="academic-year" class="form-select" name="year" [(ngModel)]="year">
+                                    <option value="20262027">2026-2027</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label for="date-of-birth" class="fw-bold">Date Of Birth</label>
+                            <div>
+                                <input type="date" id="date-of-birth" class="form-control" #dobEl="ngModel" name="dob"
+                                    [(ngModel)]="dob" required [max]="today" />
+                            </div>
+                            <div>
+                                @if (dobEl.invalid && dobEl.touched) {
+                                <span class="text-danger">
+                                    @if (mobileEl.errors?.['required']) {
+                                        Date Of Birth is required
+                                    }
+                                    @if (mobileEl.errors?.['max']) {
+                                        Current and future date is not allowed
+                                    }
+                                </span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <label for="mobile-number" class="fw-bold">Mobile Number</label>
+                            <div>
+                                <div class="input-group mb-3">
+                                    <select id="mobile-isd" class="form-select country-code" title="ISD">
+                                        <option selected value="+91">+91</option>
+                                    </select>
+                                    <input type="text" id="mobile-number" class="form-control" name="mobile"
+                                        #mobileEl="ngModel" [(ngModel)]="mobile" required pattern="^[0-9]{10}$" />
+                                </div>
+                                <div>
+                                    @if (mobileEl.touched && mobileEl.invalid) {
+                                    <span class="text-danger">
+                                        @if (mobileEl.errors?.['required']) {
+                                            Mobile is required
+                                        }
+                                        @if (mobileEl.errors?.['pattern']) {
+                                            Enter valid 10-digit mobile number
+                                        }
+                                    </span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mb-3">
+                        <div class="col-md-12">
+                            <button type="submit" class="btn btn-primary" [disabled]="searchForm.invalid || submitted">
+                                Find Enquiry
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+        </div>
+    </section>
+
+</div>
